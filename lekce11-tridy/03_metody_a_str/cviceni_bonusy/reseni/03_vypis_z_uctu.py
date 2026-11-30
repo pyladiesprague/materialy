@@ -26,7 +26,7 @@ class Ucet:
         self.zustatek = 0
         self.pohyby = []
 
-    def ma_na(self, castka):
+    def muze_vybrat(self, castka):
         return self.zustatek >= castka
 
     def vloz(self, castka):
@@ -37,7 +37,7 @@ class Ucet:
             self.pohyby.append(castka)
 
     def vyber(self, castka):
-        if self.ma_na(castka):
+        if self.muze_vybrat(castka):
             self.zustatek -= castka
             self.pohyby.append(-castka)
         else:

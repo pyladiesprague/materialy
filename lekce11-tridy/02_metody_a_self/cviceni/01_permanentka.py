@@ -1,4 +1,4 @@
-# Cvičení 1 – __init__ a self
+# Cvičení 1 – Metody a self
 # Přepiš kód a soubor spusť (Run).
 
 # Tenhle program drží permanentku do bazénu ve slovníku a vedle má

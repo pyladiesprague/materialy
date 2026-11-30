@@ -1,4 +1,4 @@
-# Řešení cvičení 1 – __init__ a self
+# Řešení cvičení 1 – Metody a self
 # Tvoje řešení může vypadat jinak, a to je v pořádku.
 
 # Tenhle program drží permanentku do bazénu ve slovníku a vedle má

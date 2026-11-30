@@ -3,50 +3,97 @@
 # ---------------------------------------------
 # Spusť soubor a porovnej výsledky.
 
-# Třída začíná slovem class, za ním je název a dvojtečka. Metody jsou
-# funkce napsané odsazeně uvnitř třídy:
+# Třída začíná slovem class, za ním je název a dvojtečka. Uvnitř,
+# odsazeně, je popsané, co třída obsahuje. Náš účet má majitele
+# a zůstatek:
 class Ucet:
-    def vypis_podminky(self):
-        print("Vedení účtu je zdarma. Do mínusu jít nejde.")
-
-    def poplatek_za_vybery(self, pocet):
-        return pocet * 30
+    def __init__(self, majitel, zustatek):
+        self.majitel = majitel
+        self.zustatek = zustatek
 
 
-# Slovo self v závorce ber zatím jako povinné. Každá metoda ho má jako
-# první parametr. Co v něm je, vysvětlí další složka.
+# Objekt podle třídy vytvoříš tak, že třídu zavoláš, jako int("42").
+# Do závorek napíšeš údaje nového účtu:
+anna = Ucet("Anna", 1000)
 
+# Údajům uloženým v objektu se říká atributy. Čteš je přes tečku:
+print(anna.majitel)         # Anna
+print(anna.zustatek)        # 1000
 
-# Třída sama je jen popis. Objekt podle ní vytvoříš tak, že třídu
-# zavoláš, jako int("42"):
-anna = Ucet()
-
-# Metodu voláš přes tečku, stejně jako upper:
-anna.vypis_podminky()       # Vedení účtu je zdarma. Do mínusu jít nejde.
-
+# Atribut je trochu jako klíč ve slovníku: anna.zustatek místo
+# anna["zustatek"].
+#
 # Objektu vytvořenému podle třídy se říká instance. anna je instance
 # třídy Ucet.
 
 
-# Podle jedné třídy vytvoříš objektů, kolik chceš. Každý umí to, co
-# popisuje třída:
-petra = Ucet()
-petra.vypis_podminky()      # Vedení účtu je zdarma. Do mínusu jít nejde.
+# Jak se data do objektu dostala? Když objekt vzniká, Python zavolá
+# funkci __init__ ze třídy. Říká se
+# jí konstruktor: připraví nový objekt, aby měl všechna data, která
+# potřebuje. init je zkratka anglického initialize, připravit.
+#
+# Údaje ze závorek dostane konstruktor do parametrů majitel a zustatek.
+# Navíc dostane jako první parametr self. To je nový objekt, který se
+# právě vytváří. Za self Python dosadí objekt sám, ty ho do závorek
+# nepíšeš.
+#
+# Řádek self.majitel = majitel uloží majitele do objektu. Vlevo je
+# údaj objektu, vpravo parametr. Jmenují se stejně, protože obsahují
+# totéž. Parametr po skončení __init__ zmizí, údaj v objektu zůstane.
+
+
+# Podle jedné třídy vytvoříš objektů, kolik chceš. Každý má svoje data:
+petra = Ucet("Petra", 250)
+
+print(petra.zustatek)       # 250
+print(anna.zustatek)        # 1000
 
 print(type(petra))          # <class '__main__.Ucet'>
 
 # __main__ znamená, že třída vznikla v tvém programu, ne v Pythonu.
 
 
-# Metoda může mít další parametry a vracet výsledek jako každá funkce.
-# Výběr z cizího bankomatu stojí 30 Kč, poplatek_za_vybery spočítá,
-# kolik zaplatíš za několik výběrů:
-print(anna.poplatek_za_vybery(3))   # 90
+# Účet bez majitele nevytvoříš. Python to nedovolí hned na řádku, kde
+# objekt vzniká:
+#
+#     jana = Ucet()
+#     TypeError: Ucet.__init__() missing 2 required positional
+#     arguments: 'majitel' and 'zustatek'
+#
+# To je rozdíl proti slovníku z minulého souboru: účet má všechna data
+# od začátku.
 
-# Při volání píšeš jen pocet. Za self Python dosadí objekt sám.
+
+# Parametry konstruktoru můžou mít výchozí hodnotu, jako parametry
+# funkcí v lekci 5. Nový účet bývá prázdný.
+#
+# A atribut nemusí přijít z parametru. Konstruktor může nastavit i údaj,
+# který má každý nový účet stejný. Třeba historii vkladů a výběrů: nový
+# účet žádné nemá, takže je to prázdný seznam.
+#
+# Třída napsaná znovu nahradí tu předchozí, jako když do proměnné
+# přiřadíš novou hodnotu:
+class Ucet:
+    def __init__(self, majitel, zustatek=0):
+        self.majitel = majitel
+        self.zustatek = zustatek
+        self.historie = []
 
 
+jana = Ucet("Jana")
+print(jana.zustatek)        # 0
+print(jana.historie)        # []
+
+
+# Dvě podtržítka na začátku a na konci jména znamenají, že funkci volá
+# Python sám ve chvíli, kdy ji potřebuje. Takových je víc, další uvidíš
+# ve třetí složce.
+#
 # Názvy tříd začínají velkým písmenem. Má-li název víc slov, začíná
-# velkým písmenem každé: SporiciUcet. Názvy objektů a metod se píšou
-# malými písmeny s podtržítkem, jako proměnné a funkce.
-# str, int a list jsou malými písmeny jen z historických důvodů.
+# velkým písmenem každé: SporiciUcet. Názvy objektů a atributů se píšou
+# malými písmeny s podtržítkem, jako proměnné. str, int a list jsou
+# malými písmeny jen z historických důvodů.
+
+
+# Účet zatím jen drží data. Vložit nebo vybrat peníze ještě neumí. To ho
+# naučíš v další složce.

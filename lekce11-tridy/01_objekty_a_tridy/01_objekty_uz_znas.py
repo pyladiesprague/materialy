@@ -3,9 +3,9 @@
 # ---------------------------------------------
 # Spusť soubor a porovnej výsledky.
 
-# V kině jsi měla sál v jedné proměnné a vedle něj funkce, které s ním
-# pracují: zobraz(sal), rezervuj(sal, ...). Python má na spojení dat
-# a funkcí vlastní nástroj. Používáš ho od lekce 6:
+# V kině z minulé lekce jsi měla sál v jedné proměnné a vedle něj
+# funkce, které s ním pracují: zobraz(sal), rezervuj(sal, ...). Python
+# má na spojení dat a funkcí vlastní nástroj. Používáš ho od lekce 6:
 jmeno = "pyladies"
 print(jmeno.upper())        # PYLADIES
 

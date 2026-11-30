@@ -1,4 +1,4 @@
-# Řešení bonusu 1 – __init__ a self
+# Řešení bonusu 1 – Metody a self
 # Tvoje řešení může vypadat jinak, a to je v pořádku.
 
 # U vchodu do sálu stojí pořadatelka s počítadlem. Napiš třídu

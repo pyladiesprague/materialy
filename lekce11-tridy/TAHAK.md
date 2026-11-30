@@ -25,17 +25,17 @@ class Ucet:
     def __str__(self):
         return f"Účet {self.majitel}: {self.zustatek} Kč"
 
-    def ma_na(self, castka):
+    def muze_vybrat(self, castka):
         return self.zustatek >= castka
 
     def vyber(self, castka):
-        if self.ma_na(castka):          # jiná metoda téhož objektu
+        if self.muze_vybrat(castka):    # jiná metoda téhož objektu
             self.zustatek -= castka
         else:
             print("Na účtu není dost peněz.")
 
 
-anna = Ucet("Anna", 1000)       # Python zavolá __init__
+anna = Ucet("Anna", 1000)       # Python zavolá konstruktor __init__
 anna.vyber(300)                 # self je anna
 print(anna)                     # Účet Anna: 700 Kč   Python zavolá __str__
 anna.zustatek                   # 700
@@ -45,8 +45,9 @@ anna.zustatek                   # 700
 - Každá metoda má jako první parametr `self`. Při volání ho nepíšeš,
   Python za něj dosadí objekt před tečkou.
 - Uvnitř metody je atribut vždycky `self.zustatek`, metoda
-  `self.ma_na(...)`.
-- `__init__` připraví data nového objektu. Atribut nemusí přijít
+  `self.muze_vybrat(...)`.
+- `__init__` je konstruktor: připraví data nového objektu. V něm je
+  `self` objekt, který se právě vytváří. Atribut nemusí přijít
   z parametru: `self.polozky = []`.
 - `__str__` text **vrací**, nevypisuje.
 - Data objektu měň jeho metodami. Python ti `anna.zustatek = -5000`

@@ -1,4 +1,4 @@
-# Řešení cvičení 3 – __init__ a self
+# Řešení cvičení 4 – Metody a self
 # Tvoje řešení může vypadat jinak, a to je v pořádku.
 
 # Napiš třídu Ukol pro seznam úkolů:

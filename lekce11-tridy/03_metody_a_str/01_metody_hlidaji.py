@@ -13,7 +13,7 @@ class Ucet:
     def vypis(self):
         print(f"{self.majitel}: {self.zustatek} Kč")
 
-    def ma_na(self, castka):
+    def muze_vybrat(self, castka):
         return self.zustatek >= castka
 
     def vloz(self, castka):
@@ -23,13 +23,13 @@ class Ucet:
             self.zustatek += castka
 
     def vyber(self, castka):
-        if self.ma_na(castka):
+        if self.muze_vybrat(castka):
             self.zustatek -= castka
         else:
             print("Na účtu není dost peněz.")
 
     def preved(self, komu, castka):
-        if self.ma_na(castka):
+        if self.muze_vybrat(castka):
             self.zustatek -= castka
             komu.vloz(castka)
         else:
@@ -44,18 +44,19 @@ anna.vyber(300)
 anna.vypis()        # Anna: 700 Kč
 
 
-# Metoda ma_na nic nevypisuje ani nemění. Vrací True nebo False, jako
-# funkce v lekci 5, a výsledek můžeš použít v podmínce:
-if anna.ma_na(500):
+# Metoda muze_vybrat nic nevypisuje ani nemění. Vrací True nebo
+# False, jako funkce v lekci 5, a výsledek můžeš použít v podmínce:
+if anna.muze_vybrat(500):
     print("Na nové boty to stačí.")     # Na nové boty to stačí.
 
 
-# Metoda vyber volá jinou metodu téhož účtu: self.ma_na(castka). Přes
-# self, protože jde o tentýž objekt. Samotné ma_na(castka) by
-# skončilo hláškou NameError, jako atribut bez self.
+# Metoda vyber volá jinou metodu téhož účtu:
+# self.muze_vybrat(castka). Přes self, protože jde o tentýž objekt.
+# Samotné muze_vybrat(castka) by skončilo hláškou NameError, jako
+# atribut bez self.
 #
 # Pravidlo, kolik je dost, je tak napsané jen jednou. Kdyby banka
-# povolila jít o 500 Kč do mínusu, změníš jen ma_na.
+# povolila jít o 500 Kč do mínusu, změníš jen muze_vybrat.
 
 
 # Python ti ale nezakáže změnit atribut napřímo:

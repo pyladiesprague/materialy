@@ -59,7 +59,9 @@ anna.vypis()        # Anna: 1000 Kč
 #     print(anna.zustatk)
 #     AttributeError: 'Ucet' object has no attribute 'zustatk'. Did you mean: 'zustatek'?
 #
-# I tady novější Python poradí, co jsi nejspíš myslela.
+# I tady novější Python poradí, co jsi nejspíš myslela. Stejnou hlášku
+# dostaneš, když v konstruktoru napíšeš zustatek = zustatek bez self.
+# Údaj se pak do objektu neuloží.
 
 
 # 5. Jedno podtržítko místo dvou:

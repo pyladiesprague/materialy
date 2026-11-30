@@ -7,7 +7,7 @@
 # a zůstatek. Dají se na něj vkládat peníze a vybírat z něj, ale jen
 # tolik, kolik na něm je.
 #
-# Se slovníkem z lekce 9 a funkcemi z lekce 5 to už napsat umíš:
+# Se slovníkem z lekce 9 a funkcemi z lekce 5 ho napsat umíš:
 def vloz(ucet, castka):
     ucet["zustatek"] += castka
 
@@ -26,30 +26,20 @@ vyber(anna, 2000)           # Na účtu není dost peněz.
 vyber(anna, 300)
 print(anna["zustatek"])     # 1200
 
-# Funguje to. Že data a funkce patří k sobě, ale víš jen ty.
 
-
-# Funkce vyber pozná účet podle toho, že má klíč "zustatek". Slovník
-# účtu ale můžeš vytvořit kdekoli v programu, a když v něm klíč chybí:
+# Na konci lekce bude stejný účet vypadat takhle:
 #
-#     petra = {"majitel": "Petra"}
-#     vyber(petra, 100)
-#     KeyError: 'zustatek'
-#
-# Spadne to až ve funkci vyber, daleko od místa, kde slovník vznikl.
-# Hledala bys, kde se zůstatek ztratil.
-
-
-# A co všechno se dá s účtem dělat? Napíšeš anna a tečku a VS Code ti
-# nabídne metody slovníku: keys, values, pop. O vloz a vyber neví.
-# Ty najdeš, jen když projdeš celý program.
-
-
-# Třída tohle spojí. V popisu účtu bude, jaká data má (majitel,
-# zůstatek) a co umí (vlož, vyber). Každý účet bude mít všechna data
-# hned od začátku a metody budeš volat jako upper:
-#
+#     anna = Ucet("Anna", 1000)
 #     anna.vloz(500)
 #     anna.vyber(300)
 #
-# Ve zbytku lekce tuhle třídu napíšeš.
+# Co je na tom lepšího:
+#
+# - Účet i to, co s ním jde dělat, bude na jednom místě, ve třídě Ucet.
+#   Teď leží funkce vloz a vyber vedle slovníku a jen ty víš, že k sobě
+#   patří.
+# - Každý účet bude mít majitele i zůstatek hned od vytvoření. Slovník
+#   můžeš omylem vytvořit bez klíče "zustatek" a chyba se ukáže až
+#   později, když funkce vyber spadne.
+#
+# Jak se taková třída píše, ukáže zbytek lekce.

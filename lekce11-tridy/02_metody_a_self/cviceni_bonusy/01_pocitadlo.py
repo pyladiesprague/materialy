@@ -1,4 +1,4 @@
-# Bonus 1 – __init__ a self
+# Bonus 1 – Metody a self
 # Doplň kód pod zadání a soubor spusť (Run).
 
 # U vchodu do sálu stojí pořadatelka s počítadlem. Napiš třídu

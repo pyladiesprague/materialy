@@ -20,20 +20,20 @@ class Ucet:
     def __str__(self):
         return f"Účet {self.majitel}: {self.zustatek} Kč"
 
-    def ma_na(self, castka):
+    def muze_vybrat(self, castka):
         return self.zustatek >= castka
 
     def vloz(self, castka):
         self.zustatek += castka
 
     def vyber(self, castka):
-        if self.ma_na(castka):
+        if self.muze_vybrat(castka):
             self.zustatek -= castka
         else:
             print("Na účtu není dost peněz.")
 
     def preved(self, komu, castka):
-        if self.ma_na(castka):
+        if self.muze_vybrat(castka):
             komu.vyber(castka)
             self.vloz(castka)
         else:

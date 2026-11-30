@@ -1,4 +1,4 @@
-# Cvičení 3 – __init__ a self
+# Cvičení 4 – Metody a self
 # Doplň kód pod zadání a soubor spusť (Run).
 
 # Napiš třídu Ukol pro seznam úkolů:
